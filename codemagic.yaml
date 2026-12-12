@@ -1,0 +1,13 @@
+workflows:
+  android-workflow:
+    name: Build Taxpayer APK
+    max_build_duration: 30
+    environment:
+      java: 17
+    scripts:
+      - name: Grant execute permission
+        script: chmod +x ms/android-app/gradlew
+      - name: Build Debug APK
+        script: ./ms/android-app/gradlew -p ms/android-app assembleDebug
+    artifacts:
+      - ms/android-app/app/build/outputs/apk/debug/*.apk
